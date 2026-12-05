@@ -295,6 +295,7 @@ test('every dance film has an image and the published films retain the original 
   );
   expect(ids).toEqual([
     'gpn135WJceQ',
+    'BOe6Osi3uuw',
     '7V75O94rXgM',
     '8a7t169MjLk',
     'PiYInr_Njfg',
