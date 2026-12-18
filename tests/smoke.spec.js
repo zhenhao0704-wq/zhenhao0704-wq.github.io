@@ -286,8 +286,10 @@ test('the site presents original image colour without a shared CSS filter', asyn
 test('every dance film has an image and the published films retain the original links', async ({ page }) => {
   await page.goto('/index.html#works');
 
-  await expect(page.locator('.film-grid .film-card')).toHaveCount(7);
-  await expect(page.locator('.film-grid .film-card-media img')).toHaveCount(10);
+  await expect(page.locator('#works > .lead-film h3')).toHaveText(['Facing the Mirror', 'Until I Say Stop']);
+  await expect(page.locator('#works > .lead-film .poster-carousel img')).toHaveCount(8);
+  await expect(page.locator('.film-grid .film-card')).toHaveCount(6);
+  await expect(page.locator('.film-grid .film-card-media img')).toHaveCount(6);
   await expect(page.locator('.lead-film', { hasText: 'Facing the Mirror' }).locator('[data-video-id]')).toHaveCount(1);
 
   const ids = await page.locator('#works [data-video-id]').evaluateAll((elements) =>
@@ -583,7 +585,7 @@ test('featured photography and gallery viewer load bounded optimized sources', a
 
 test('featured posters switch manually without opening the film', async ({ page }) => {
   await page.goto('/index.html#works');
-  const gallery = page.locator('#works > .lead-film .poster-carousel');
+  const gallery = page.locator('#facing-the-mirror .poster-carousel');
   const visible = gallery.locator('img:visible');
   await expect(visible).toHaveAttribute('src', 'media/films/facing-the-mirror.jpg');
   await gallery.getByRole('button', { name: 'Next poster' }).click();
@@ -622,18 +624,28 @@ test('teaser loads on demand, plays locally, and stops when closed', async ({ pa
   await expect(page.locator('#video-external')).toBeVisible();
 });
 
-test('new film sits left of Trace and has independent posters and trailer', async ({ page }) => {
+test('Until I Say Stop follows Facing the Mirror with its own awards, posters and trailer', async ({ page }) => {
   await page.goto('/index.html#works');
+  const card = page.locator('#works > #until-i-say-stop');
+  const first = page.locator('#works > #facing-the-mirror');
   const cards = page.locator('.film-grid .film-card');
-  await expect(cards.nth(0).getByRole('heading')).toHaveText('Until I Say Stop');
-  await expect(cards.nth(1).getByRole('heading')).toHaveText('To Leave a Trace');
-  const card = cards.nth(0);
+  await expect(cards.nth(0).getByRole('heading')).toHaveText('To Leave a Trace');
+  await expect(cards.nth(1).getByRole('heading')).toHaveText('Makeup');
+  const a = await first.boundingBox();
+  const b = await card.boundingBox();
+  expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
+  expect(b.width).toBe(a.width);
+  await expect(card.locator('.film-label')).toContainText('Best Shorts Competition, United States · December 2026');
+  await expect(card.locator('.film-awards figure:not([inert]) figcaption')).toHaveText([
+    'Award of Recognition · Best Shorts Competition · Experimental (Student)',
+    'Award of Recognition · Best Shorts Competition · Arts / Cultural / Performance / Plays (Student)',
+  ]);
   const posters = card.locator('.poster-carousel');
   for (const name of ['duet', 'cast', 'emily', 'yellow']) {
     await expect(posters.locator('img:visible')).toHaveAttribute('src', `media/films/until-i-say-stop-${name}.jpg`);
     await posters.getByRole('button', { name: 'Next poster' }).click();
   }
-  await expect(page.locator('#works > .lead-film .poster-count')).toHaveText('1 / 4');
+  await expect(page.locator('#facing-the-mirror .poster-count')).toHaveText('1 / 4');
   await expect(card.locator('.film-credits')).toContainText('Eleanor Liʻulā Svaton');
   await card.getByRole('button', { name: /Watch trailer/ }).click();
   await expect(page.locator('#video-dialog-title')).toHaveText('Until I Say Stop — Trailer');

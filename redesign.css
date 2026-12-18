@@ -184,7 +184,7 @@ h3 + .item-meta { margin-top: .52rem; }
   display: grid;
   grid-auto-flow: column;
   --award-gap: .75rem;
-  grid-auto-columns: calc((100% - 2 * var(--award-gap)) / 3);
+  grid-auto-columns: calc((100% + var(--award-gap)) / var(--award-count, 3) - var(--award-gap));
   gap: var(--award-gap);
   padding-block: .25rem;
   overflow-x: auto;
@@ -524,6 +524,7 @@ footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4r
 .poster-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .poster-count { position: absolute; right: 16px; bottom: 8px; padding: 2px 6px; border-radius: 3px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: .08em; pointer-events: none; }
 
+#works > .lead-film[id] { scroll-margin-top: 5rem; }
 #works > .lead-film .film-label { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .film-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; align-items: center; }
 .film-actions .teaser-link { color: var(--text-primary); }

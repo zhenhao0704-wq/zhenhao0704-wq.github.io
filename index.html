@@ -7,9 +7,9 @@
   <title>Zhenhao Wen</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="redesign.css?v=20261125-three-certificate-loop">
+  <link rel="stylesheet" href="redesign.css?v=20261218-lead-films">
   <script src="gallery-data.js?v=20260812-3" defer></script>
-  <script src="redesign.js?v=20261125-three-certificate-loop" defer></script>
+  <script src="redesign.js?v=20261218-lead-films" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -83,7 +83,7 @@
         <p>Dance films, 2022–present. Watch completed films and previews of new work.</p>
       </header>
 
-      <article class="lead-film" data-reveal>
+      <article class="lead-film" id="facing-the-mirror" data-reveal>
         <figure class="lead-film-image poster-carousel" aria-label="Facing the Mirror posters">
           <img src="media/films/facing-the-mirror.jpg" alt="Facing the Mirror poster for a dance film on Chinese Jingju" loading="lazy" width="1280" height="719">
           <img src="media/films/facing-the-mirror-front.jpg" alt="Facing the Mirror poster with a Jingju performer facing forward" loading="lazy" width="1920" height="1080" hidden>
@@ -166,31 +166,60 @@
         </div>
       </article>
 
-      <div class="film-grid" role="list" aria-label="More dance films">
-        <article class="film-card" id="until-i-say-stop" role="listitem" data-reveal>
-          <figure class="film-card-media poster-carousel" aria-label="Until I Say Stop posters">
-            <img src="media/films/until-i-say-stop-duet.jpg" alt="Until I Say Stop poster showing two performers facing each other" loading="lazy" width="1920" height="1080">
-            <img src="media/films/until-i-say-stop-cast.jpg" alt="Until I Say Stop poster with portraits of the three cast members" loading="lazy" width="1920" height="1080" hidden>
-            <img src="media/films/until-i-say-stop-emily.jpg" alt="Until I Say Stop poster showing Emily Johnston beside a mirror" loading="lazy" width="1280" height="720" hidden>
-            <img src="media/films/until-i-say-stop-yellow.jpg" alt="Yellow Until I Say Stop poster showing a dancer extending one leg upward" loading="lazy" width="1280" height="720" hidden>
-            <div class="poster-controls" hidden>
-              <button class="poster-arrow poster-arrow--prev" type="button" aria-label="Previous poster">‹</button>
-              <button class="poster-arrow poster-arrow--next" type="button" aria-label="Next poster">›</button>
-              <span class="poster-count" aria-live="polite" aria-atomic="true">1 / 4</span>
-            </div>
-          </figure>
-          <div class="film-card-copy">
-            <div class="title-block"><h3>Until I Say Stop</h3><p class="item-meta">Dance film · 9:54</p></div>
+      <article class="lead-film" id="until-i-say-stop" data-reveal>
+        <figure class="lead-film-image poster-carousel" aria-label="Until I Say Stop posters">
+          <img src="media/films/until-i-say-stop-duet.jpg" alt="Until I Say Stop poster showing two performers facing each other" loading="lazy" width="1920" height="1080">
+          <img src="media/films/until-i-say-stop-cast.jpg" alt="Until I Say Stop poster with portraits of the three cast members" loading="lazy" width="1920" height="1080" hidden>
+          <img src="media/films/until-i-say-stop-emily.jpg" alt="Until I Say Stop poster showing Emily Johnston beside a mirror" loading="lazy" width="1280" height="720" hidden>
+          <img src="media/films/until-i-say-stop-yellow.jpg" alt="Yellow Until I Say Stop poster showing a dancer extending one leg upward" loading="lazy" width="1280" height="720" hidden>
+          <div class="poster-controls" hidden>
+            <button class="poster-arrow poster-arrow--prev" type="button" aria-label="Previous poster">‹</button>
+            <button class="poster-arrow poster-arrow--next" type="button" aria-label="Next poster">›</button>
+            <span class="poster-count" aria-live="polite" aria-atomic="true">1 / 4</span>
+          </div>
+        </figure>
+        <div class="wall-label film-label">
+          <div class="title-block">
+            <h3>Until I Say Stop</h3>
+            <p class="item-meta">Dance film · 9:54</p>
             <p class="film-credits">Director, Editor &amp; Producer: Zhenhao Wen<br>
               Composer: Yunxin An<br>
               Starring: Maelynn Ferrell, Eleanor Liʻulā Svaton, Emily Johnston</p>
-            <div class="film-actions">
-              <button class="action-link teaser-link" type="button" data-video-src="media/films/until-i-say-stop-trailer-1080p.mp4" data-video-poster="media/films/until-i-say-stop-duet.jpg" data-video-title="Until I Say Stop — Trailer">▷ Watch trailer · 0:36</button>
-              <button class="action-link" type="button" data-video-id="BOe6Osi3uuw" data-video-title="Until I Say Stop" aria-label="Watch Until I Say Stop">Watch full film · 9:54</button>
+          </div>
+          <div>
+            <p style="margin: 0; color: var(--text-meta); font-size: .88rem; line-height: 1.5;">Award of Recognition in two student categories — <a href="https://bestshorts.net/award-of-recognition-december-2026/" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .18em;">Best Shorts Competition</a>, United States · December 2026 · Experimental (Student) and Arts / Cultural / Performance / Plays (Student)</p>
+          </div>
+          <div class="film-actions">
+            <button class="action-link teaser-link" type="button" data-video-src="media/films/until-i-say-stop-trailer-1080p.mp4" data-video-poster="media/films/until-i-say-stop-duet.jpg" data-video-title="Until I Say Stop — Trailer">▷ Watch trailer · 0:36</button>
+            <button class="action-link" type="button" data-video-id="BOe6Osi3uuw" data-video-title="Until I Say Stop" aria-label="Watch Until I Say Stop">Watch full film · 9:54</button>
+          </div>
+        </div>
+        <div class="film-awards" aria-labelledby="until-i-say-stop-awards">
+          <div class="film-awards-header">
+            <h4 id="until-i-say-stop-awards">Awards &amp; official selections</h4>
+            <div class="film-awards-controls" hidden>
+              <button type="button" aria-label="Previous certificate">‹</button>
+              <button type="button" aria-label="Next certificate">›</button>
             </div>
           </div>
-        </article>
+          <div class="film-awards-grid">
+            <figure>
+              <a href="media/films/until-i-say-stop-recognition-experimental.jpg" target="_blank" rel="noopener" aria-label="Open Best Shorts Competition certificate for Until I Say Stop, Experimental (Student)">
+                <img src="media/films/until-i-say-stop-recognition-experimental.jpg" alt="December 2026 Best Shorts Competition Award of Recognition for Until I Say Stop, Experimental (Student)" loading="lazy" width="960" height="720">
+              </a>
+              <figcaption>Award of Recognition · Best Shorts Competition · Experimental (Student)</figcaption>
+            </figure>
+            <figure>
+              <a href="media/films/until-i-say-stop-recognition-arts-cultural-performance-plays.jpg" target="_blank" rel="noopener" aria-label="Open Best Shorts Competition certificate for Until I Say Stop, Arts / Cultural / Performance / Plays (Student)">
+                <img src="media/films/until-i-say-stop-recognition-arts-cultural-performance-plays.jpg" alt="December 2026 Best Shorts Competition Award of Recognition for Until I Say Stop, Arts / Cultural / Performance / Plays (Student)" loading="lazy" width="960" height="720">
+              </a>
+              <figcaption>Award of Recognition · Best Shorts Competition · Arts / Cultural / Performance / Plays (Student)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
 
+      <div class="film-grid" role="list" aria-label="More dance films">
         <article class="film-card" role="listitem" data-reveal>
           <button class="film-card-media" type="button" data-video-id="7V75O94rXgM" data-video-title="To Leave a Trace" aria-label="Play To Leave a Trace">
             <img src="media/films/to-leave-a-trace-still.jpg" alt="Film still from To Leave a Trace" loading="lazy" width="1600" height="642" style="object-fit: contain;">

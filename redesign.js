@@ -652,10 +652,12 @@ document.querySelectorAll(".film-awards").forEach((section) => {
   const cards = Array.from(track.children);
   const [previous, next] = controls.querySelectorAll("button");
   const mobile = window.matchMedia("(max-width: 620px)");
+  const desktopCount = Math.min(3, cards.length);
+  track.style.setProperty("--award-count", desktopCount);
   const copyCard = (card) => card.cloneNode(true);
   // Keep enough copies on both sides for a full desktop row across either seam.
-  const leading = cards.slice(-3).map(copyCard);
-  const trailing = cards.slice(0, 3).map(copyCard);
+  const leading = cards.slice(-desktopCount).map(copyCard);
+  const trailing = cards.slice(0, desktopCount).map(copyCard);
   track.prepend(...leading);
   track.append(...trailing);
   const slides = [...leading, ...cards, ...trailing];
@@ -675,7 +677,7 @@ document.querySelectorAll(".film-awards").forEach((section) => {
   }
 
   function visibleCount() {
-    return mobile.matches ? 1 : 3;
+    return mobile.matches ? 1 : desktopCount;
   }
 
   function closestSlide() {
