@@ -7,9 +7,9 @@
   <title>Zhenhao Wen</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="redesign.css?v=20261218-lead-films">
+  <link rel="stylesheet" href="redesign.css?v=20261224-film-laurels">
   <script src="gallery-data.js?v=20260812-3" defer></script>
-  <script src="redesign.js?v=20261218-lead-films" defer></script>
+  <script src="redesign.js?v=20261224-film-laurels" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -85,7 +85,9 @@
 
       <article class="lead-film" id="facing-the-mirror" data-reveal>
         <figure class="lead-film-image poster-carousel" aria-label="Facing the Mirror posters">
-          <img src="media/films/facing-the-mirror.jpg" alt="Facing the Mirror poster for a dance film on Chinese Jingju" loading="lazy" width="1280" height="719">
+          <img src="media/films/facing-the-mirror.jpg"
+            srcset="img/thumbs/400/facing-the-mirror.webp 400w, img/thumbs/1200/facing-the-mirror.webp 1200w"
+            sizes="(max-width: 888px) 90vw, 800px" alt="Facing the Mirror poster for a dance film on Chinese Jingju" loading="lazy" width="1280" height="719">
           <img src="media/films/facing-the-mirror-front.jpg" alt="Facing the Mirror poster with a Jingju performer facing forward" loading="lazy" width="1920" height="1080" hidden>
           <img src="media/films/facing-the-mirror-gesture.jpg" alt="Facing the Mirror poster with a Jingju performer raising one arm" loading="lazy" width="1920" height="1080" hidden>
           <img src="media/films/facing-the-mirror-corridor.jpg" alt="Facing the Mirror poster showing a performer walking down a corridor" loading="lazy" width="1718" height="966" hidden>
@@ -97,27 +99,70 @@
         </figure>
         <div class="wall-label film-label">
           <div class="title-block">
-            <h3>Facing the Mirror</h3>
-            <p class="item-meta">Dance film, 9:30</p>
+            <div>
+              <h3>Facing the Mirror</h3>
+              <p class="item-meta">Dance film, 9:30</p>
+            </div>
             <p class="film-credits">Starring: Qi Zhang<br>
               Sound Composition: Yunxin An<br>
               Stage &amp; Lighting: Evan M. Ge<br>
               Director: Zhenhao Wen</p>
-            <a href="media/films/facing-the-mirror-bgiff-student-film-gate-gold.png" target="_blank" rel="noopener" aria-label="View the Berlin Gate International Film Festival gold laurel for Facing the Mirror" style="display: block; width: 9rem; max-width: 100%; margin-top: 1.25rem;">
-              <img src="media/films/facing-the-mirror-bgiff-student-film-gate-gold.png" alt="Berlin Gate International Film Festival 2026 · Official Selection · Student Film Gate" loading="lazy" width="753" height="693" style="display: block; width: 100%; height: auto;">
-            </a>
           </div>
-          <div>
-            <p style="margin: 0 0 .8rem; color: var(--text-meta); font-size: .88rem; line-height: 1.5;">Official Selection — Berlin Gate International Film Festival, Berlin, Germany · December 2026 · Student Film Gate · <a href="media/films/facing-the-mirror-bgiff-official-selection.pdf" target="_blank" rel="noopener" aria-label="Open the Berlin Gate Official Selection certificate for Facing the Mirror (PDF)" style="text-decoration: underline; text-underline-offset: .18em;">Certificate (PDF)</a></p>
-            <p style="margin: 0 0 .8rem; color: var(--text-meta); font-size: .88rem; line-height: 1.5;">Award of Recognition in two student categories — <a href="https://accoladecompetition.org/awards-of-recognition-november-2026/" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .18em;">Accolade Global Film Competition</a>, United States · November 2026 · Experimental (Student) and Arts / Cultural / Performance / Plays (Student)</p>
-            <p style="margin: 0 0 .8rem; color: var(--text-meta); font-size: .88rem; line-height: 1.5;">Best Experimental Film — RTV International Film Festival 2026, Canada · <a href="media/films/facing-the-mirror-rtv-best-experimental-film.pdf" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .18em;">Award confirmation (PDF)</a></p>
-            <a class="film-screening-link" style="margin: 0 0 .8rem;" href="https://bestfilmawards.com/winners/hollywood-stage-script-film-competition" target="_blank" rel="noopener">Best Psychological Film &amp; Best Musical/Dance Film — Hollywood Stage Script Film Competition, United States, October 2026</a>
-            <p style="margin: 0; color: var(--text-meta); font-size: .88rem; line-height: 1.5;">Official Selection — MORPHÉ Film Festival, Ukraine · Experimental/New Media · <a href="media/films/facing-the-mirror-morphe-official-selection.pdf" target="_blank" rel="noopener" aria-label="Open the MORPHÉ Official Selection certificate (PDF)">Certificate (PDF)</a></p>
-            <p style="margin: .8rem 0 0; color: var(--text-meta); font-size: .88rem; line-height: 1.5;">Accepted for presentation — 26th International Graduate Student Conference (IGSC), East-West Center · February 11–13, 2027 · Honolulu, Hawaiʻi</p>
+          <div class="laurel-band">
+            <div class="film-laurels" role="group" aria-roledescription="carousel" aria-label="Facing the Mirror festival laurels">
+              <button class="laurel-prev" type="button" aria-label="Previous laurel" hidden>‹</button>
+              <div class="laurel-track">
+                <figure>
+                  <a href="media/films/facing-the-mirror-bgiff-student-film-gate-gold.png" target="_blank" rel="noopener" aria-label="View full laurel · Berlin Gate International Film Festival · Official Selection · Student Film Gate">
+                    <img src="media/films/facing-the-mirror-bgiff-student-film-gate-gold.png" loading="lazy" alt="Berlin Gate International Film Festival · Official Selection · Student Film Gate" width="753" height="693"
+                      srcset="img/thumbs/400/facing-the-mirror-bgiff-student-film-gate-gold.webp 400w, img/thumbs/1200/facing-the-mirror-bgiff-student-film-gate-gold.webp 753w" sizes="(max-width: 440px) 65vw, 320px">
+                  </a>
+                  <figcaption>Berlin Gate International Film Festival<br>Official Selection · Student Film Gate</figcaption>
+                </figure>
+                <figure>
+                  <a href="media/films/facing-the-mirror-accolade-recognition-gold.png" target="_blank" rel="noopener" aria-label="View full laurel · Accolade Global Film Competition · Award of Recognition · Two student categories">
+                    <img src="media/films/facing-the-mirror-accolade-recognition-gold.png" loading="lazy" alt="Accolade Global Film Competition · Award of Recognition · Two student categories" width="2088" height="1107"
+                      srcset="img/thumbs/400/facing-the-mirror-accolade-recognition-gold.webp 400w, img/thumbs/1200/facing-the-mirror-accolade-recognition-gold.webp 1200w" sizes="(max-width: 440px) 65vw, 320px">
+                  </a>
+                  <figcaption>Accolade Global Film Competition<br>Award of Recognition · Two student categories</figcaption>
+                </figure>
+                <figure>
+                  <a href="media/films/facing-the-mirror-rtv-winner-gold.png" target="_blank" rel="noopener" aria-label="View full laurel · RTV International Film Festival · Best Experimental Film">
+                    <img src="media/films/facing-the-mirror-rtv-winner-gold.png" loading="lazy" alt="RTV International Film Festival · Best Experimental Film" width="1980" height="1185"
+                      srcset="img/thumbs/400/facing-the-mirror-rtv-winner-gold.webp 400w, img/thumbs/1200/facing-the-mirror-rtv-winner-gold.webp 1200w" sizes="(max-width: 440px) 65vw, 320px">
+                  </a>
+                  <figcaption>RTV International Film Festival<br>Best Experimental Film</figcaption>
+                </figure>
+                <figure>
+                  <a href="media/films/facing-the-mirror-hollywood-winner-gold.png" target="_blank" rel="noopener" aria-label="View full laurel · Hollywood Stage Script Film Competition · Best Psychological Film &amp; Best Musical/Dance Film">
+                    <img src="media/films/facing-the-mirror-hollywood-winner-gold.png" loading="lazy" alt="Hollywood Stage Script Film Competition · Best Psychological Film &amp; Best Musical/Dance Film" width="5000" height="5000"
+                      srcset="img/thumbs/400/facing-the-mirror-hollywood-winner-gold.webp 400w, img/thumbs/1200/facing-the-mirror-hollywood-winner-gold.webp 1200w" sizes="(max-width: 440px) 65vw, 320px">
+                  </a>
+                  <figcaption>Hollywood Stage Script Film Competition<br>Best Psychological Film &amp; Best Musical/Dance Film</figcaption>
+                </figure>
+                <figure>
+                  <a href="media/films/facing-the-mirror-morphe-selection-gold.png" target="_blank" rel="noopener" aria-label="View full laurel · MORPHÉ Film Festival · Official Selection · Experimental/New Media">
+                    <img src="media/films/facing-the-mirror-morphe-selection-gold.png" loading="lazy" alt="MORPHÉ Film Festival · Official Selection · Experimental/New Media" width="1358" height="1282"
+                      srcset="img/thumbs/400/facing-the-mirror-morphe-selection-gold.webp 400w, img/thumbs/1200/facing-the-mirror-morphe-selection-gold.webp 1200w" sizes="(max-width: 440px) 65vw, 320px">
+                  </a>
+                  <figcaption>MORPHÉ Film Festival<br>Official Selection · Experimental/New Media</figcaption>
+                </figure>
+              </div>
+              <button class="laurel-next" type="button" aria-label="Next laurel" hidden>›</button>
+              <span class="laurel-position" aria-live="polite" aria-atomic="true"></span>
+            </div>
           </div>
           <div class="film-actions">
             <button class="action-link teaser-link" type="button" data-video-src="media/films/facing-the-mirror-teaser-1080p.mp4" data-video-poster="media/films/facing-the-mirror-gesture.jpg" data-video-title="Facing the Mirror — Teaser">▷ Watch teaser · 0:22</button>
             <button class="action-link" type="button" data-video-id="gpn135WJceQ" data-video-title="Facing the Mirror" aria-label="Watch Facing the Mirror">Watch full film · 9:30</button>
+          </div>
+          <div class="festival-records">
+            <p>Official Selection — Berlin Gate International Film Festival, Berlin, Germany · December 2026 · Student Film Gate · <a href="media/films/facing-the-mirror-bgiff-official-selection.pdf" target="_blank" rel="noopener" aria-label="Open the Berlin Gate Official Selection certificate for Facing the Mirror (PDF)" style="text-decoration: underline; text-underline-offset: .18em;">Certificate (PDF)</a></p>
+            <p>Award of Recognition in two student categories — <a href="https://accoladecompetition.org/awards-of-recognition-november-2026/" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .18em;">Accolade Global Film Competition</a>, United States · November 2026 · Experimental (Student) and Arts / Cultural / Performance / Plays (Student)</p>
+            <p>Best Experimental Film — RTV International Film Festival 2026, Canada · <a href="media/films/facing-the-mirror-rtv-best-experimental-film.pdf" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .18em;">Award confirmation (PDF)</a></p>
+            <a class="film-screening-link" href="https://bestfilmawards.com/winners/hollywood-stage-script-film-competition" target="_blank" rel="noopener">Best Psychological Film &amp; Best Musical/Dance Film — Hollywood Stage Script Film Competition, United States, October 2026</a>
+            <p>Official Selection — MORPHÉ Film Festival, Ukraine · Experimental/New Media · <a href="media/films/facing-the-mirror-morphe-official-selection.pdf" target="_blank" rel="noopener" aria-label="Open the MORPHÉ Official Selection certificate (PDF)">Certificate (PDF)</a></p>
+            <p>Accepted for presentation — 26th International Graduate Student Conference (IGSC), East-West Center · February 11–13, 2027 · Honolulu, Hawaiʻi</p>
           </div>
           <p class="item-meta">Behind the Film · RTV International Film Festival · <a href="https://rtv.com/behind-the-film/facing-the-mirror-ba0a4831" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .18em;">Read the feature ↗</a></p>
         </div>

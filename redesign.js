@@ -643,16 +643,18 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") renderViewer(activeImageIndex + 1);
 });
 
-// Posters change only through manual navigation or a horizontal touch swipe.
-document.querySelectorAll(".film-awards").forEach((section) => {
-  const track = section.querySelector(".film-awards-grid");
-  const controls = section.querySelector(".film-awards-controls");
+// Both certificate rows and the single-laurel viewer share the same looping controls.
+document.querySelectorAll(".film-awards, .film-laurels").forEach((section) => {
+  const laurels = section.classList.contains("film-laurels");
+  const track = section.querySelector(laurels ? ".laurel-track" : ".film-awards-grid");
+  const controls = laurels ? section : section.querySelector(".film-awards-controls");
+  const status = section.querySelector(".laurel-position");
   if (!track || !controls || track.children.length < 2) return;
 
   const cards = Array.from(track.children);
   const [previous, next] = controls.querySelectorAll("button");
   const mobile = window.matchMedia("(max-width: 620px)");
-  const desktopCount = Math.min(3, cards.length);
+  const desktopCount = laurels ? 1 : Math.min(3, cards.length);
   track.style.setProperty("--award-count", desktopCount);
   const copyCard = (card) => card.cloneNode(true);
   // Keep enough copies on both sides for a full desktop row across either seam.
@@ -698,6 +700,15 @@ document.querySelectorAll(".film-awards").forEach((section) => {
 
   function updateVisible(index) {
     const count = visibleCount();
+    if (status) {
+      const label = slides[index].querySelector("img").alt;
+      const message = `${index - first + 1} / ${cards.length} · ${label}`;
+      if (status.textContent !== message) status.textContent = message;
+      if (track.contains(document.activeElement) && !slides[index].contains(document.activeElement)) {
+        slides[index].inert = false;
+        slides[index].querySelector("a").focus({ preventScroll: true });
+      }
+    }
     // A certificate shown across the seam remains a usable link even when it is a copy.
     slides.forEach((slide, i) => {
       slide.inert = i < index || i >= index + count;
@@ -748,7 +759,17 @@ document.querySelectorAll(".film-awards").forEach((section) => {
   });
   scrollToSlide(current);
   updateVisible(current);
-  controls.hidden = false;
+  if (laurels) {
+    previous.hidden = next.hidden = false;
+    section.addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+  } else {
+    controls.hidden = false;
+  }
 });
 
 document.querySelectorAll(".poster-carousel").forEach((carousel) => {

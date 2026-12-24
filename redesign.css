@@ -539,3 +539,67 @@ footer { display: flex; justify-content: space-between; gap: 2rem; padding: 1.4r
 .film-card-copy { flex: 1; }
 .film-card-copy .film-actions { margin-top: 1.25rem; }
 .film-card-copy .film-actions .action-link { margin-top: 0; }
+
+/* Facing the Mirror: keep the festival artwork separate from the poster. */
+#facing-the-mirror .film-label > * { grid-column: 1 / -1; min-width: 0; }
+#facing-the-mirror .title-block,
+#facing-the-mirror .festival-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+#facing-the-mirror .film-credits { margin: 0; }
+#facing-the-mirror .festival-records { border-top: 1px solid var(--line); padding-top: 1.25rem; align-items: start; color: var(--text-meta); font-size: .88rem; line-height: 1.5; }
+#facing-the-mirror .festival-records > * { margin: 0; }
+#facing-the-mirror .film-label > .item-meta { max-width: none; }
+#facing-the-mirror .laurel-band {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+#facing-the-mirror .film-laurels {
+  --laurel-height: clamp(11rem, 50vw, 14rem);
+  margin-inline: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: start;
+  min-width: 0;
+  width: 100%;
+  max-width: 28rem;
+  column-gap: clamp(.25rem, 1vw, 1rem);
+}
+.laurel-track {
+  grid-column: 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.laurel-track::-webkit-scrollbar { display: none; }
+.laurel-track figure { margin: 0; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.laurel-track a { display: block; }
+.laurel-track img { height: var(--laurel-height); width: 100%; object-fit: contain; }
+.laurel-track figcaption { margin-top: .7rem; color: var(--text-meta); font-size: .82rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+.laurel-track figcaption::first-line { color: var(--text-body); }
+.film-laurels button {
+  margin-top: calc(var(--laurel-height) / 2 - 22px);
+  width: 44px;
+  height: 44px;
+  color: var(--text-body);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.film-laurels button:hover { border-color: var(--line-strong); color: var(--text-primary); }
+.film-laurels :focus-visible { outline: 2px solid var(--text-primary); outline-offset: -3px; }
+.laurel-position { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  #facing-the-mirror .title-block, #facing-the-mirror .festival-records { grid-template-columns: 1fr; gap: .85rem; }
+  #facing-the-mirror .film-label { row-gap: 1.25rem; }
+}
